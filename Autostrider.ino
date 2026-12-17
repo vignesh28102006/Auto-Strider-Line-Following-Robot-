@@ -2,8 +2,8 @@
 #define IR_SENSOR_RIGHT 11
 #define IR_SENSOR_LEFT 12
 
-#define MOTOR_SPEED_RIGHT 300
-#define MOTOR_SPEED_LEFT 300   
+#define MOTOR_SPEED_RIGHT 255
+#define MOTOR_SPEED_LEFT 255
 
 // Right motor pins
 int enableRightMotor=6;
@@ -56,8 +56,8 @@ void rotateMotor(int rightMotorSpeed,int leftMotorSpeed)
   }
 
   // Apply PWM for speed control
-  analogWrite(enableRightMotor,abs(rightMotorSpeed));
-  analogWrite(enableLeftMotor,abs(leftMotorSpeed));
+  analogWrite(enableRightMotor, constrain(abs(rightMotorSpeed), 0, 255));
+  analogWrite(enableLeftMotor, constrain(abs(leftMotorSpeed), 0, 255));
 }
 
 // ------------------------------------------------------------
